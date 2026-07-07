@@ -10,6 +10,8 @@ export const CONTRACT_ADDRESS = (
 export const DEPLOY_TX =
   "0xe156f0c0d26ad3632db37bcd739e3a1fb3fb313d73775d826f43b752056929a9";
 
+export const REPO_URL = "https://github.com/gihakman/TrustScore";
+
 export const CHAIN = {
   id: 4221,
   name: "Testnet Bradbury",

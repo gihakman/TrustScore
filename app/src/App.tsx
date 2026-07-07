@@ -1,13 +1,14 @@
 import { useEffect } from "react";
 import { Header } from "./components/Header";
 import { Logo, LogoMark } from "./components/Logo";
+import { GitHubIcon } from "./components/GitHubIcon";
 import { Registry } from "./components/Registry";
 import { Adjudications } from "./components/Adjudications";
 import { Console } from "./components/Console";
 import { Docs } from "./components/Docs";
 import { useWallet } from "./hooks/useWallet";
 import { useContractData } from "./hooks/useContractData";
-import { CHAIN, CONTRACT_ADDRESS, DEPLOY_TX, explorerContract, explorerTx } from "./config";
+import { CHAIN, CONTRACT_ADDRESS, DEPLOY_TX, REPO_URL, explorerContract, explorerTx } from "./config";
 import { genFromWei, short } from "./lib/format";
 
 const STEPS = [
@@ -132,6 +133,14 @@ function Footer() {
           </p>
         </div>
         <div className="footer-links">
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            style={{ display: "inline-flex", alignItems: "center", gap: 7 }}
+          >
+            <GitHubIcon size={16} /> GitHub
+          </a>
           <a href={explorerContract(CONTRACT_ADDRESS)} target="_blank" rel="noreferrer">
             Contract
           </a>

@@ -1,6 +1,7 @@
 import { Logo } from "./Logo";
+import { GitHubIcon } from "./GitHubIcon";
 import { Wallet } from "../hooks/useWallet";
-import { CHAIN, CONTRACT_ADDRESS, explorerContract } from "../config";
+import { CHAIN, CONTRACT_ADDRESS, REPO_URL, explorerContract } from "../config";
 import { short } from "../lib/format";
 
 export function Header({ wallet }: { wallet: Wallet }) {
@@ -18,6 +19,16 @@ export function Header({ wallet }: { wallet: Wallet }) {
           <a href="#docs">Docs</a>
         </nav>
         <div className="header-right">
+          <a
+            className="icon-btn"
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="TrustScore on GitHub"
+            title="View source on GitHub"
+          >
+            <GitHubIcon size={18} />
+          </a>
           <a
             className="netbadge"
             href={explorerContract(CONTRACT_ADDRESS)}

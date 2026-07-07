@@ -171,6 +171,23 @@ h1, h2, h3, h4 {
   border-radius: 999px;
   background: var(--panel);
 }
+
+/* Square icon link (header GitHub) */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--muted);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--gold-line);
+}
 .dot {
   width: 7px;
   height: 7px;
