@@ -1,0 +1,29 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+app/vite.config.js
+app/vite.config.d.ts
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Logs and local artifacts
+*.log
+artifacts/
+cache/
+
+# Editor / OS / deploy
+.DS_Store
+.vercel/
