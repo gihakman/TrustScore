@@ -1,0 +1,15 @@
+{
+  "name": "trustscore-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deploy, verify, and seed the TrustScore contract on Bradbury.",
+  "scripts": {
+    "deploy": "node --env-file=../.env deploy.mjs",
+    "read": "node --env-file=../.env read.mjs",
+    "seed": "node --env-file=../.env seed.mjs"
+  },
+  "dependencies": {
+    "genlayer-js": "1.1.8"
+  }
+}

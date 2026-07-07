@@ -1,0 +1,11 @@
+{
+  "network": "testnet-bradbury",
+  "chainId": 4221,
+  "address": "0x560722EeCf2C399051FC6A6A4774eddB89affe59",
+  "deployTx": "0xe156f0c0d26ad3632db37bcd739e3a1fb3fb313d73775d826f43b752056929a9",
+  "deployTxUrl": "https://explorer-bradbury.genlayer.com/tx/0xe156f0c0d26ad3632db37bcd739e3a1fb3fb313d73775d826f43b752056929a9",
+  "explorer": "https://explorer-bradbury.genlayer.com",
+  "feeRecipient": "0x0b30FFf90Ed88739670A0bf10e9e70717372Ae28",
+  "feeBps": 100,
+  "deployedAt": "2026-07-07T11:46:59.843Z"
+}
