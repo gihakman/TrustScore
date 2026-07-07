@@ -187,7 +187,8 @@ export default function App() {
             <h2 className="section-title">Read and write the live contract</h2>
             <p className="section-lead">
               Register an agent, request an adjudication, or endorse an agent with GEN. Transactions are signed by your
-              wallet on {CHAIN.name} and show live status with a link to the explorer.
+              wallet on {CHAIN.name} and show live status with a link to the explorer. Reviewing the dapp? Use the
+              sample buttons at the top of each form to prefill a realistic request.
             </p>
             {data.error && (
               <div className="notice" style={{ borderLeftColor: "var(--rejected)" }}>

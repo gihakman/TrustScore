@@ -4,6 +4,8 @@ import { useTx } from "../hooks/useTx";
 import { TxStatus } from "./TxStatus";
 import { AgentView } from "../lib/genlayer";
 import { CONTRACT_ADDRESS } from "../config";
+import { sampleAgent, evaluationSamples, sampleEndorseAmount } from "../lib/examples";
+import { verdictColor } from "../lib/format";
 
 type Tab = "register" | "evaluate" | "endorse";
 
@@ -131,6 +133,12 @@ export function Console({
       <div className="panel">
         {tab === "register" && (
           <>
+            <div className="samples">
+              <span className="samples-label">Sample</span>
+              <button type="button" className="sample-chip" onClick={() => setReg(sampleAgent())}>
+                Load a demo agent
+              </button>
+            </div>
             <div className="field">
               <label>agent_id</label>
               <input
@@ -180,6 +188,29 @@ export function Console({
 
         {tab === "evaluate" && (
           <>
+            <div className="samples">
+              <span className="samples-label">Samples</span>
+              {evaluationSamples.map((s) => (
+                <button
+                  type="button"
+                  key={s.label}
+                  className="sample-chip"
+                  title={`Expected verdict: ${s.expect}`}
+                  onClick={() =>
+                    setEvalForm({
+                      ...evalForm,
+                      task: s.task,
+                      claimed_outcome: s.claimed_outcome,
+                      evidence: s.evidence,
+                      evidence_url: s.evidence_url,
+                    })
+                  }
+                >
+                  <span className="vd" style={{ background: verdictColor(s.expect) }} />
+                  {s.label}
+                </button>
+              ))}
+            </div>
             <div className="field">
               <label>agent_id</label>
               <select value={evalForm.agent_id} onChange={(e) => setEvalForm({ ...evalForm, agent_id: e.target.value })}>
@@ -240,6 +271,16 @@ export function Console({
 
         {tab === "endorse" && (
           <>
+            <div className="samples">
+              <span className="samples-label">Sample</span>
+              <button
+                type="button"
+                className="sample-chip"
+                onClick={() => setEndorse({ ...endorse, amount: sampleEndorseAmount })}
+              >
+                Use {sampleEndorseAmount} GEN
+              </button>
+            </div>
             <div className="field">
               <label>agent_id</label>
               <select value={endorse.agent_id} onChange={(e) => setEndorse({ ...endorse, agent_id: e.target.value })}>
